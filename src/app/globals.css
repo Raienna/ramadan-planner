@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0b1412;
+  /* motif bintang delapan, sangat samar */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23E8C77B' stroke-opacity='.07'%3E%3Cpath d='M28 28h24v24H28z'/%3E%3Cpath d='M40 23l17 17-17 17-17-17z'/%3E%3C/svg%3E");
+  color: #edf2ef;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+main {
+  min-height: 100vh;
+  background: radial-gradient(60rem 28rem at 70% -5rem, rgb(52 211 153 / .14), transparent 70%);
+}
+
+main [class*="bg-[#13201D]"] {
+  background: linear-gradient(160deg, #1a2d27, #111d1a);
+  border-color: rgb(232 199 123 / .16);
+  box-shadow: 0 10px 24px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .05);
+}
+
+main label[class*="bg-[#13201D]"] {
+  transition: transform .15s, border-color .15s;
+}
+
+main label[class*="bg-[#13201D]"]:hover {
+  transform: translateY(-2px);
+  border-color: rgb(52 211 153 / .5);
+}
