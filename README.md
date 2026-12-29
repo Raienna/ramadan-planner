@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sakinah, Perencana Ramadan
 
-## Getting Started
+Web app untuk menyusun kuliah, kerja, dan tugas tanpa mengorbankan waktu ibadah.
 
-First, run the development server:
+**Demo:** https://ramadan-planner-tau.vercel.app/
+
+## Fitur
+
+- Jadwal shalat per kota (WIB, WITA, WIT) dan hitung mundur Maghrib
+- Linimasa ibadah dan kegiatan untuk hari ini dan besok
+- Kegiatan rutin dan tugas dengan waktu favorit
+- **Susun Jadwal** dengan AI (Gemini)
+- Catatan tadarus dan progres khatam
+- Baca Al-Qur'an: teks Arab, latin, terjemahan, dan audio
+- Pengingat dan catatan Sedekah Subuh, dengan tautan ke situs BAZNAS
+
+## Cara kerja penyusunan jadwal
+
+1. Server mengumpulkan waktu shalat, kegiatan rutin, dan tugas.
+2. Gemini mengusulkan jam untuk tiap tugas.
+3. Kode memeriksa durasi, bentrok, dan waktu favorit.
+4. Jika usulan ditolak atau AI sedang tidak tersedia, penjadwal cadangan mencari slot kosong.
+
+## Teknologi
+
+Next.js (App Router), TypeScript, Tailwind CSS, Gemini API, Aladhan API, EQuran.id API, Vercel.
+
+## Menjalankan di komputer
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buat file `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+GEMINI_API_KEY=isi_key_sendiri
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Keterbatasan
 
-## Learn More
+- Data pengguna masih disimpan di browser, belum ada akun atau database.
+- Aplikasi ini tidak menerima atau mengelola dana sedekah, dan tidak berafiliasi dengan BAZNAS.
 
-To learn more about Next.js, take a look at the following resources:
+## Rencana
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Database dan login.
