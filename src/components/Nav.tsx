@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useSession, signIn, signOut } from "next-auth/react";
 import { BookOpen, CalendarCheck, CirclePlus } from "lucide-react";
 import Logo from "@/components/Logo";
 
@@ -13,6 +14,7 @@ const menu = [
 
 export default function Nav() {
   const pathname = usePathname();
+  const { data: session, status } = useSession();
 
   if (pathname === "/") return null;
 
@@ -25,6 +27,28 @@ export default function Nav() {
           <span className="block text-xs text-[#9BB0A9]">Perencana Ramadan</span>
         </span>
       </div>
+      {status === "loading" ? (
+        <span className="text-xs text-[#9BB0A9]">Loading...</span>
+      ) : session?.user ? (
+        <>
+          <span className="text-xs text-[#9BB0A9]">
+            {session.user.name || session.user.email}
+          </span>
+          <button
+            onClick={() => signOut()}
+            className="ml-2 text-xs text-[#E8C77B] underline"
+          >
+            Logout
+          </button>
+        </>
+      ) : (
+        <button
+          onClick={() => signIn("google")}
+          className="ml-2 rounded-full bg-[#34D399]/10 px-3 py-1.5 text-xs text-[#34D399] hover:bg-[#34D399]/20"
+        >
+          Login Google
+        </button>
+      )}
       {menu.map((item) => {
         const active = pathname === item.href;
         return (

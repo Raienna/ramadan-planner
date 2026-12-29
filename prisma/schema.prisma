@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String?
+  email         String?  @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?   @db.VarChar(255)
+
+  // NextAuth relation fields
+  accounts      Account[]
+  sessions      Session[]
+
+  // Aplikasi data - profil lengkap
+  profile       Profile?
+
+  // Aplikasi data - aktivitas
+  rutinKegiatan RutinKegiatan[]
+  tugas         Tugas[]
+  logSedekah    LogSedekah[]
+  logTadarus    LogTadarus[]
+}
+
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?
+  access_token       String?
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?
+  session_state      String?
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  @@unique([identifier, token])
+}
+
+model Profile {
+  id        String @id @default(cuid())
+  userId    String @unique
+  bio       String?
+  location  String?
+  website   String?
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RutinKegiatan {
+  id          String   @id @default(cuid())
+  userId     String
+  judul      String
+  hari       String[]
+  mulai      String   // format HH:MM
+  selesai    String   // format HH:MM
+  createdAt  DateTime @default(now())
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Tugas {
+  id          String   @id @default(cuid())
+  userId     String
+  judul      String
+  tenggat    String   // format tanggal
+  durasi     Int      // menit
+  waktu      String?  // favorit: pagi/siang/sore/malam
+  createdAt  DateTime @default(now())
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LogSedekah {
+  id        String @id @default(cuid())
+  userId   String
+  tanggal  String   // format YYYY-MM-DD
+  catatan  String?
+  createdAt DateTime @default(now())
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LogTadarus {
+  id        String @id @default(cuid())
+  userId   String
+  halaman  Int      // halaman yang dibaca hari ini
+  totalBaca Int    @default(0)
+  createdAt DateTime @default(now())
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
