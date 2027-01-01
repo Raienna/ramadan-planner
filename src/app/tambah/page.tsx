@@ -5,7 +5,7 @@ import { CalendarClock, CircleCheck } from "lucide-react";
 import SusunJadwal from "@/components/SusunJadwal";
 
 type Rutin = { id: number; judul: string; hari: string[]; mulai: string; selesai: string };
-type Tugas = { id: number; judul: string; tenggat: string; durasi: number };
+type Tugas = { id: number; judul: string; tenggat: string; durasi: number; waktu?: string };
 
 const HARI = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 const KEY = "kegiatan";
@@ -49,7 +49,7 @@ export default function Tambah() {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
-    simpan({ ...data, tugas: [...data.tugas, { id: Date.now(), judul: String(f.get("judul")), tenggat: String(f.get("tenggat")), durasi: Number(f.get("durasi")) }] });
+    simpan({ ...data, tugas: [...data.tugas, { id: Date.now(), judul: String(f.get("judul")), tenggat: String(f.get("tenggat")), durasi: Number(f.get("durasi")), waktu: String(f.get("waktu")) }] });
     form.reset();
   }
 
@@ -117,6 +117,16 @@ export default function Tambah() {
                 </select>
               </label>
             </div>
+            <label className="block text-sm">
+              Waktu favorit
+              <select name="waktu" defaultValue="bebas" className={input}>
+                <option value="bebas">Bebas</option>
+                <option value="pagi">Pagi (05.00–11.00)</option>
+                <option value="siang">Siang (11.00–15.00)</option>
+                <option value="sore">Sore (15.00–18.00)</option>
+                <option value="malam">Malam (18.00–22.00)</option>
+              </select>
+            </label>
             <button className={tombol}>Simpan Tugas</button>
           </form>
 
@@ -142,7 +152,7 @@ export default function Tambah() {
             <div key={t.id} className={`${kartu} flex justify-between gap-3 text-sm`}>
               <div>
                 <p className="font-medium">{t.judul}</p>
-                <p className="text-[#9BB0A9]">Tenggat {t.tenggat} | {t.durasi} menit</p>
+                <p className="text-[#9BB0A9]">Tenggat {t.tenggat} | {t.durasi} menit | {t.waktu ?? "bebas"}</p>
               </div>
               <button onClick={() => simpan({ ...data, tugas: data.tugas.filter((x) => x.id !== t.id) })} className="text-[#E8C77B]">Hapus</button>
             </div>
